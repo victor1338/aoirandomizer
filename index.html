@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Age of Innovation</title>
+  <title>Age of Innovation — Setup Randomizer</title>
+  <meta name="description" content="Randomized Age of Innovation setup generator: fav/afav board and player-based setup cards, shareable by seed.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -14,33 +16,66 @@
   <main class="container">
     <header class="hero">
       <h1>Age of Innovation</h1>
-      <p>Static randomizer for fav/afav board and player-based setup cards.</p>
+      <p class="tagline">Setup randomizer — fav/afav board &amp; player setup cards.</p>
     </header>
 
-    <section class="control-panel">
+    <section class="control-panel" aria-label="Randomizer controls">
       <div class="controls">
-        <label for="playerCount">Players (max 4)</label>
-        <select id="playerCount">
-          <option value="1">1 player</option>
-          <option value="2" selected>2 players</option>
-          <option value="3">3 players</option>
-          <option value="4">4 players</option>
-        </select>
-        <button id="randomizeButton" type="button">Randomize Setup</button>
+        <div class="field">
+          <label for="playerCount">Players</label>
+          <select id="playerCount">
+            <option value="1">1 player</option>
+            <option value="2" selected>2 players</option>
+            <option value="3">3 players</option>
+            <option value="4">4 players</option>
+          </select>
+        </div>
+        <div class="field field-seed">
+          <label for="seedInput">Seed <span class="hint">(blank = random)</span></label>
+          <input id="seedInput" type="text" autocomplete="off" placeholder="e.g. 421608">
+        </div>
+        <button id="randomizeButton" type="button" class="btn btn-primary">
+          <span class="btn-icon" aria-hidden="true">🎲</span> Randomize Setup
+        </button>
       </div>
-      <p id="status" class="status">Ready</p>
+      <div class="status-row">
+        <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+        <div class="status-actions">
+          <button id="copyLinkButton" type="button" class="btn btn-ghost" hidden>Copy share link</button>
+        </div>
+      </div>
+      <div id="progress" class="progress" hidden><div id="progressBar" class="progress-bar"></div></div>
     </section>
 
     <section class="result-card">
-      <h2>fav/afav Board</h2>
-      <img id="boardImage" class="board-image" alt="Randomized fav/afav board">
+      <div class="card-head">
+        <h2>Fav / Afav Board</h2>
+        <div class="card-actions">
+          <button id="zoomBoardButton" type="button" class="btn btn-ghost" hidden>Zoom</button>
+          <button id="downloadBoardButton" type="button" class="btn btn-ghost" hidden>Download JPG</button>
+        </div>
+      </div>
+      <p class="card-sub">Top slots: afav picks · bottom grid: fav picks. Click the board to zoom.</p>
+      <img id="boardImage" class="board-image" alt="Randomized fav/afav setup board" hidden>
     </section>
 
     <section class="result-card">
-      <h2>Setup Picks</h2>
+      <div class="card-head">
+        <h2>Setup Picks</h2>
+        <p class="card-sub">Click any card to zoom. Counts scale with player count.</p>
+      </div>
       <div id="groups" class="group-grid"></div>
     </section>
+
+    <footer class="foot">
+      <span id="seedStamp"></span>
+    </footer>
   </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <img class="lightbox-img" alt="Zoomed card">
+  </div>
 
   <script src="app.js"></script>
 </body>

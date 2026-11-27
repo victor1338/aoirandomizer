@@ -23,7 +23,7 @@ jobs:
           cp styles.css _site/
           cp app.js _site/
           cp asset_manifest.json _site/
-          cp -r image _site/
+          cp -r image_web _site/
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4

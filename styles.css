@@ -2,10 +2,14 @@
   --bg-1: #f5d191;
   --bg-2: #d9a14a;
   --ink: #2d2317;
+  --ink-soft: #5d4a30;
   --panel: #f8ead0;
   --panel-strong: #edd9b8;
-  --accent: #2f4e6f;
+  --accent: #7a4a1f;
+  --accent-deep: #5b3517;
   --line: #a87b3f;
+  --ok: #3c6e3f;
+  --err: #9c2f2f;
 }
 
 * { box-sizing: border-box; }
@@ -42,7 +46,7 @@ body {
   text-transform: uppercase;
 }
 
-.hero p { margin: 0.6rem 0 1.4rem; font-size: 1.1rem; }
+.hero .tagline { margin: 0.6rem 0 1.4rem; font-size: 1.1rem; color: #503f28; }
 
 .control-panel,
 .result-card {
@@ -50,45 +54,138 @@ body {
   border: 2px solid var(--line);
   border-radius: 16px;
   box-shadow: 0 12px 24px rgba(66, 42, 13, 0.18);
-  padding: 1rem;
+  padding: 1.1rem 1.2rem;
   margin-bottom: 1rem;
 }
 
+/* ---------- controls ---------- */
+
 .controls {
   display: flex;
-  gap: 0.8rem;
+  gap: 1rem;
   align-items: end;
   flex-wrap: wrap;
 }
 
-.controls label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.field label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+.field .hint { font-weight: 400; color: var(--ink-soft); font-size: 0.85em; }
 
 .controls select,
-.controls button {
+.controls input[type="text"] {
   border-radius: 10px;
   border: 1px solid #8b6731;
   padding: 0.55rem 0.8rem;
   font-size: 1rem;
+  font-family: inherit;
+  background: #fffdf7;
+  color: var(--ink);
 }
 
-.controls button {
-  background: linear-gradient(160deg, var(--accent) 0%, #1d3449 100%);
-  color: #fff;
+.controls input[type="text"] { width: 10rem; }
+.field-seed { flex: 1 1 12rem; max-width: 24rem; }
+.field-seed input { width: 100%; font-variant-numeric: tabular-nums; }
+.controls .btn-primary { margin-left: auto; }
+
+.btn {
+  border-radius: 10px;
+  border: 1px solid #8b6731;
+  padding: 0.55rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
   cursor: pointer;
-  font-weight: 700;
+  transition: transform 0.06s ease, box-shadow 0.12s ease, filter 0.12s ease;
 }
 
-.status {
-  margin: 0.8rem 0 0;
-  font-weight: 600;
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: linear-gradient(160deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: #fff8ec;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(91, 53, 23, 0.35);
 }
+
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+.btn-icon { margin-right: 0.15rem; }
+
+.btn-ghost {
+  background: rgba(255, 253, 247, 0.75);
+  color: var(--accent-deep);
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.btn-ghost:hover { background: #fffdf7; }
+
+.btn-mini {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0.05rem 0.45rem;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.btn-mini:hover { background: rgba(122, 74, 31, 0.12); border-color: var(--line); }
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.status { margin: 0; font-weight: 600; color: var(--ok); flex: 1; }
+.status-error { color: var(--err); }
+.status-actions { display: flex; gap: 0.5rem; }
+
+/* ---------- progress ---------- */
+
+.progress {
+  margin-top: 0.7rem;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(45, 35, 23, 0.12);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+/* ---------- result cards ---------- */
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card-head h2 { margin: 0; }
+.card-actions { display: flex; gap: 0.5rem; }
+.card-sub { margin: 0.25rem 0 0.9rem; color: #503f28; font-size: 0.95rem; }
 
 .board-image {
+  display: block;
   width: 100%;
   border-radius: 10px;
   border: 1px solid #8f7548;
   background: #f7f0df;
+  cursor: zoom-in;
 }
+
+/* ---------- setup groups ---------- */
 
 .group-grid {
   display: grid;
@@ -111,13 +208,14 @@ body {
   margin-bottom: 0.5rem;
 }
 
-.group-head h3 { margin: 0; text-transform: capitalize; }
-.group-head span { font-weight: 700; }
+.group-head h3 { margin: 0; }
+.group-head-right { display: flex; align-items: center; gap: 0.4rem; }
+.group-count { font-weight: 700; color: var(--ink-soft); }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-  gap: 0.45rem;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem;
 }
 
 .card-grid img {
@@ -125,10 +223,64 @@ body {
   border-radius: 7px;
   border: 1px solid #9a7645;
   background: #f7f0df;
+  cursor: zoom-in;
+  transition: transform 0.08s ease;
 }
+
+.card-grid img:hover { transform: scale(1.04); }
+
+.foot {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(20, 14, 6, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- responsive ---------- */
 
 @media (max-width: 768px) {
   .container { width: min(100%, 96vw); margin-top: 1rem; }
   .controls { align-items: stretch; }
-  .controls > * { width: 100%; }
+  .controls .field, .controls .btn { width: 100%; }
+  .controls input[type="text"] { width: 100%; }
+  /* touch targets: keep interactive chrome >= ~44px */
+  .controls select,
+  .controls input[type="text"] { min-height: 46px; }
+  .btn { min-height: 44px; }
+  .btn-ghost { padding: 0.55rem 0.9rem; font-size: 0.95rem; }
+  .card-actions .btn { flex: 1; }
 }
