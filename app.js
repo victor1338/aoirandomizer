@@ -15,6 +15,7 @@ const downloadBoardButton = document.getElementById("downloadBoardButton");
 const progressEl = document.getElementById("progress");
 const progressBarEl = document.getElementById("progressBar");
 const seedStampEl = document.getElementById("seedStamp");
+const boardSideHintEl = document.getElementById("boardSideHint");
 const lightboxEl = document.getElementById("lightbox");
 const lightboxImgEl = lightboxEl.querySelector(".lightbox-img");
 
@@ -22,7 +23,9 @@ const lightboxImgEl = lightboxEl.querySelector(".lightbox-img");
 /* Constants — slot geometry authored against the ORIGINAL board       */
 /* resolution (asset_manifest.base_board_natural); scaled at runtime.  */
 /* ------------------------------------------------------------------ */
-const TOP_AFAV_COUNT = 10;
+/* Afav count scales with player count (house rule for small games);
+ * fav stays 12 for all supported counts. */
+const AFAV_COUNT_BY_PLAYERS = { 1: 6, 2: 6, 3: 8, 4: 10, 5: 10 };
 const BOTTOM_FAV_COUNT = 12;
 const AFAV_Y_OFFSET = 90;
 const AFAV_MIDDLE_ROW_EXTRA_OFFSET = 50;
@@ -182,6 +185,10 @@ function drawImageFit(ctx, image, slot) {
   ctx.drawImage(image, sx, sy, sw, sh, x1, y1, targetW, targetH);
 }
 
+/* Fill order chosen so partial setups stay visually balanced:
+ * top pair -> middle row -> middle two of bottom row -> outer bottom. */
+const AFAV_SLOT_PRIORITY = [0, 1, 2, 3, 4, 5, 7, 8, 6, 9];
+
 async function composeBoard(manifest, afavEntries, favEntries, onLoaded) {
   const board = await loadImage(manifest.base_board, onLoaded);
   const natural = manifest.base_board_natural || { width: board.width, height: board.height };
@@ -212,7 +219,7 @@ async function composeBoard(manifest, afavEntries, favEntries, onLoaded) {
   ctx.drawImage(board, 0, 0);
 
   const afavImages = await Promise.all(afavEntries.map((e) => loadImage(e.card, onLoaded)));
-  afavImages.forEach((img, idx) => drawImageFit(ctx, img, topSlots[idx]));
+  afavImages.forEach((img, idx) => drawImageFit(ctx, img, topSlots[AFAV_SLOT_PRIORITY[idx]]));
 
   const favImages = await Promise.all(favEntries.map((e) => loadImage(e.card, onLoaded)));
   favImages.forEach((img, idx) => drawImageFit(ctx, img, bottomSlots[idx]));
@@ -361,7 +368,8 @@ async function generate(state) {
     const manifest = await getManifest();
     const counts = countsForPlayers(players);
 
-    const boardPoolCount = { afav: TOP_AFAV_COUNT, fav: BOTTOM_FAV_COUNT };
+    const afavCount = AFAV_COUNT_BY_PLAYERS[players] || 10;
+    const boardPoolCount = { afav: afavCount, fav: BOTTOM_FAV_COUNT };
     const pickCounts = { ...boardPoolCount, ...counts };
 
     const picked = {};
@@ -371,7 +379,7 @@ async function generate(state) {
       picked[category] = pickCards(pool, count, rng);
     });
 
-    const total = TOP_AFAV_COUNT + BOTTOM_FAV_COUNT + 1; // + base board
+    const total = afavCount + BOTTOM_FAV_COUNT + 1; // + base board
     let loaded = 0;
     setProgress(0, total);
     const { dataUrl } = await composeBoard(
@@ -397,6 +405,21 @@ async function generate(state) {
     lastState = state;
     syncUrl(seed, players, nonces);
     seedStampEl.textContent = `Seed ${seed} · ${players} player${players > 1 ? "s" : ""} — same seed reproduces this exact setup.`;
+    const sideNote = {
+      1: "official board: use the <strong>1–3 player side</strong>. 6 of 10 afav slots used.",
+      2: "official board: use the <strong>1–3 player side</strong> (rulebook, 2-player game). 6 of 10 afav slots used.",
+      3: "official board: 3–5 side recommended; 1–3 side is a tighter variant. 8 of 10 afav slots used.",
+      4: "official board: 3–5 player side.",
+      5: "official board: 3–5 player side.",
+    }[players];
+    if (sideNote) {
+      boardSideHintEl.innerHTML = `Afav × ${afavCount}, fav × ${BOTTOM_FAV_COUNT} · ${sideNote} ` +
+        '<a href="https://bghub.org/r/ageofinnovation.pdf" target="_blank" rel="noopener">rulebook</a> · ' +
+        '<a href="https://boardgamegeek.com/boardgame/383179/age-innovation/images" target="_blank" rel="noopener">board photos (BGG)</a>';
+      boardSideHintEl.hidden = false;
+    } else {
+      boardSideHintEl.hidden = true;
+    }
     copyLinkButton.hidden = false;
     statusEl.textContent = "Setup generated.";
   } catch (error) {
