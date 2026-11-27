@@ -1,9 +1,27 @@
+"use strict";
+
+/* ------------------------------------------------------------------ */
+/* DOM refs                                                            */
+/* ------------------------------------------------------------------ */
 const statusEl = document.getElementById("status");
 const boardImageEl = document.getElementById("boardImage");
 const groupsEl = document.getElementById("groups");
 const randomizeButton = document.getElementById("randomizeButton");
 const playerCountEl = document.getElementById("playerCount");
+const seedInputEl = document.getElementById("seedInput");
+const copyLinkButton = document.getElementById("copyLinkButton");
+const zoomBoardButton = document.getElementById("zoomBoardButton");
+const downloadBoardButton = document.getElementById("downloadBoardButton");
+const progressEl = document.getElementById("progress");
+const progressBarEl = document.getElementById("progressBar");
+const seedStampEl = document.getElementById("seedStamp");
+const lightboxEl = document.getElementById("lightbox");
+const lightboxImgEl = lightboxEl.querySelector(".lightbox-img");
 
+/* ------------------------------------------------------------------ */
+/* Constants — slot geometry authored against the ORIGINAL board       */
+/* resolution (asset_manifest.base_board_natural); scaled at runtime.  */
+/* ------------------------------------------------------------------ */
 const TOP_AFAV_COUNT = 10;
 const BOTTOM_FAV_COUNT = 12;
 const AFAV_Y_OFFSET = 90;
@@ -26,6 +44,95 @@ const RAW_TOP_SLOTS = [
   [2539, 1629, 3179, 2030],
 ];
 
+const CATEGORY_LABELS = {
+  afav: "Afav (board)",
+  fav: "Fav (board)",
+  bookAction: "Book Actions",
+  fraction: "Fractions",
+  SH: "SH Cards",
+  spawn: "Spawn Tiles",
+  bon: "Bonuses",
+};
+
+/* ------------------------------------------------------------------ */
+/* Seeded RNG (xmur3 + mulberry32) — reproducible setups               */
+/* ------------------------------------------------------------------ */
+function xmur3(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i += 1) {
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return function () {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return h >>> 0;
+  };
+}
+
+function mulberry32(a) {
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rngFor(...parts) {
+  return mulberry32(xmur3(parts.join(":"))());
+}
+
+function randomSeed() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+/* ------------------------------------------------------------------ */
+/* Image cache + loading with progress                                 */
+/* ------------------------------------------------------------------ */
+const imageCache = new Map();
+
+function loadImage(src, onLoaded) {
+  if (imageCache.has(src)) {
+    const cached = imageCache.get(src);
+    if (onLoaded) onLoaded();
+    return cached;
+  }
+  const promise = new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => {
+      if (onLoaded) onLoaded();
+      resolve(image);
+    };
+    image.onerror = () => reject(new Error(`Failed to load ${src}`));
+    image.decoding = "async";
+    image.src = src;
+  }).catch((err) => {
+    imageCache.delete(src);
+    throw err;
+  });
+  imageCache.set(src, promise);
+  return promise;
+}
+
+function setProgress(done, total) {
+  if (total <= 0) {
+    progressEl.hidden = true;
+    return;
+  }
+  progressEl.hidden = false;
+  progressBarEl.style.width = `${Math.round((done / total) * 100)}%`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Drawing                                                             */
+/* ------------------------------------------------------------------ */
+function scaleSlot([x1, y1, x2, y2], sx, sy) {
+  return [x1 * sx, y1 * sy, x2 * sx, y2 * sy];
+}
+
 function buildGridSlots({ left, top, cols, rows, cellW, cellH, gapX, gapY }) {
   const slots = [];
   for (let row = 0; row < rows; row += 1) {
@@ -38,39 +145,26 @@ function buildGridSlots({ left, top, cols, rows, cellW, cellH, gapX, gapY }) {
   return slots;
 }
 
-function pickCards(paths, count) {
-  if (!paths.length || count <= 0) {
-    return [];
-  }
-  const pool = [...paths];
+function pickCards(pool, count, rng) {
+  if (!pool.length || count <= 0) return [];
+  const items = [...pool];
   const picked = [];
-  if (pool.length >= count) {
+  if (items.length >= count) {
     for (let i = 0; i < count; i += 1) {
-      const idx = Math.floor(Math.random() * pool.length);
-      picked.push(pool.splice(idx, 1)[0]);
+      picked.push(items.splice(Math.floor(rng() * items.length), 1)[0]);
     }
     return picked;
   }
   for (let i = 0; i < count; i += 1) {
-    picked.push(paths[Math.floor(Math.random() * paths.length)]);
+    picked.push(items[Math.floor(rng() * items.length)]);
   }
   return picked;
-}
-
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error(`Failed to load ${src}`));
-    image.src = src;
-  });
 }
 
 function drawImageFit(ctx, image, slot) {
   const [x1, y1, x2, y2] = slot;
   const targetW = x2 - x1;
   const targetH = y2 - y1;
-
   const targetRatio = targetW / targetH;
   const sourceRatio = image.width / image.height;
 
@@ -78,7 +172,6 @@ function drawImageFit(ctx, image, slot) {
   let sy = 0;
   let sw = image.width;
   let sh = image.height;
-
   if (sourceRatio > targetRatio) {
     sw = image.height * targetRatio;
     sx = (image.width - sw) / 2;
@@ -86,10 +179,50 @@ function drawImageFit(ctx, image, slot) {
     sh = image.width / targetRatio;
     sy = (image.height - sh) / 2;
   }
-
   ctx.drawImage(image, sx, sy, sw, sh, x1, y1, targetW, targetH);
 }
 
+async function composeBoard(manifest, afavEntries, favEntries, onLoaded) {
+  const board = await loadImage(manifest.base_board);
+  const natural = manifest.base_board_natural || { width: board.width, height: board.height };
+  const sx = board.width / natural.width;
+  const sy = board.height / natural.height;
+
+  const topSlots = RAW_TOP_SLOTS.map((slot, index) => {
+    let offset = AFAV_Y_OFFSET;
+    if (index >= 2 && index <= 5) offset += AFAV_MIDDLE_ROW_EXTRA_OFFSET;
+    return scaleSlot([slot[0], slot[1] + offset, slot[2], slot[3] + offset], sx, sy);
+  });
+
+  const lowerCards = buildGridSlots({
+    left: 17, top: 2450, cols: 4, rows: 3,
+    cellW: 748, cellH: 500, gapX: 64, gapY: 0,
+  });
+  const bottomSlots = lowerCards.map(([x1, y1]) =>
+    scaleSlot(
+      [x1 + FAV_X_OFFSET, y1 + FAV_Y_OFFSET,
+       x1 + FAV_X_OFFSET + FAV_SLOT_W, y1 + FAV_Y_OFFSET + FAV_SLOT_H],
+      sx, sy,
+    ));
+
+  const canvas = document.createElement("canvas");
+  canvas.width = board.width;
+  canvas.height = board.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(board, 0, 0);
+
+  const afavImages = await Promise.all(afavEntries.map((e) => loadImage(e.card, onLoaded)));
+  afavImages.forEach((img, idx) => drawImageFit(ctx, img, topSlots[idx]));
+
+  const favImages = await Promise.all(favEntries.map((e) => loadImage(e.card, onLoaded)));
+  favImages.forEach((img, idx) => drawImageFit(ctx, img, bottomSlots[idx]));
+
+  return { canvas, dataUrl: canvas.toDataURL("image/jpeg", 0.9) };
+}
+
+/* ------------------------------------------------------------------ */
+/* Setup picks grid                                                    */
+/* ------------------------------------------------------------------ */
 function countsForPlayers(playerCount) {
   return {
     bookAction: 3,
@@ -100,11 +233,10 @@ function countsForPlayers(playerCount) {
   };
 }
 
-function renderGroups(picked, counts) {
+function renderGroups(entriesByCategory, counts, onReroll) {
   groupsEl.innerHTML = "";
 
-  Object.keys(picked).forEach((category) => {
-    const cards = picked[category];
+  Object.entries(entriesByCategory).forEach(([category, cards]) => {
     const group = document.createElement("article");
     group.className = "group";
 
@@ -112,102 +244,239 @@ function renderGroups(picked, counts) {
     head.className = "group-head";
 
     const title = document.createElement("h3");
-    title.textContent = category;
+    title.textContent = CATEGORY_LABELS[category] || category;
+
+    const headRight = document.createElement("div");
+    headRight.className = "group-head-right";
 
     const countEl = document.createElement("span");
+    countEl.className = "group-count";
     countEl.textContent = `${counts[category]} cards`;
 
-    head.appendChild(title);
-    head.appendChild(countEl);
+    const reroll = document.createElement("button");
+    reroll.type = "button";
+    reroll.className = "btn btn-mini";
+    reroll.title = `Reroll only ${CATEGORY_LABELS[category] || category}`;
+    reroll.textContent = "↻";
+    reroll.addEventListener("click", () => onReroll(category));
+
+    headRight.append(countEl, reroll);
+    head.append(title, headRight);
     group.appendChild(head);
 
     const grid = document.createElement("div");
     grid.className = "card-grid";
-
-    cards.forEach((path) => {
+    cards.forEach((entry) => {
       const image = document.createElement("img");
-      image.src = path;
-      image.alt = `${category} card`;
+      image.src = entry.thumb;
+      image.alt = `${CATEGORY_LABELS[category] || category} card`;
+      image.loading = "lazy";
+      image.addEventListener("click", () => openLightbox(entry.card));
       grid.appendChild(image);
     });
-
     group.appendChild(grid);
     groupsEl.appendChild(group);
   });
 }
 
-async function generateBoard(manifest) {
-  const board = await loadImage(manifest.base_board);
-  const afav = pickCards(manifest.categories.afav || [], TOP_AFAV_COUNT);
-  const fav = pickCards(manifest.categories.fav || [], BOTTOM_FAV_COUNT);
-
-  const topSlots = RAW_TOP_SLOTS.map((slot, index) => {
-    let offset = AFAV_Y_OFFSET;
-    if (index >= 2 && index <= 5) {
-      offset += AFAV_MIDDLE_ROW_EXTRA_OFFSET;
-    }
-    return [slot[0], slot[1] + offset, slot[2], slot[3] + offset];
-  });
-
-  const lowerCards = buildGridSlots({
-    left: 17,
-    top: 2450,
-    cols: 4,
-    rows: 3,
-    cellW: 748,
-    cellH: 500,
-    gapX: 64,
-    gapY: 0,
-  });
-
-  const bottomSlots = lowerCards.map(([x1, y1]) => [
-    x1 + FAV_X_OFFSET,
-    y1 + FAV_Y_OFFSET,
-    x1 + FAV_X_OFFSET + FAV_SLOT_W,
-    y1 + FAV_Y_OFFSET + FAV_SLOT_H,
-  ]);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = board.width;
-  canvas.height = board.height;
-  const ctx = canvas.getContext("2d");
-
-  ctx.drawImage(board, 0, 0);
-
-  const afavImages = await Promise.all(afav.map((path) => loadImage(path)));
-  afavImages.forEach((img, idx) => drawImageFit(ctx, img, topSlots[idx]));
-
-  const favImages = await Promise.all(fav.map((path) => loadImage(path)));
-  favImages.forEach((img, idx) => drawImageFit(ctx, img, bottomSlots[idx]));
-
-  boardImageEl.src = canvas.toDataURL("image/jpeg", 0.92);
+/* ------------------------------------------------------------------ */
+/* Lightbox                                                            */
+/* ------------------------------------------------------------------ */
+function openLightbox(src) {
+  lightboxImgEl.src = src;
+  lightboxEl.hidden = false;
+  document.body.style.overflow = "hidden";
 }
 
-async function randomizeAll() {
+function closeLightbox() {
+  lightboxEl.hidden = true;
+  document.body.style.overflow = "";
+}
+
+lightboxEl.addEventListener("click", (e) => {
+  if (e.target !== lightboxImgEl) closeLightbox();
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !lightboxEl.hidden) closeLightbox();
+});
+
+/* ------------------------------------------------------------------ */
+/* Orchestration                                                       */
+/* ------------------------------------------------------------------ */
+let manifestPromise = null;
+let lastState = null; // { seed, players, nonces }
+
+function getManifest() {
+  if (!manifestPromise) {
+    manifestPromise = fetch("asset_manifest.json", { cache: "no-store" })
+      .then((r) => {
+        if (!r.ok) throw new Error(`Manifest request failed (${r.status}).`);
+        return r.json();
+      })
+      .catch((err) => {
+        manifestPromise = null;
+        throw err;
+      });
+  }
+  return manifestPromise;
+}
+
+/* Nonces ride in the URL so a share link reproduces the EXACT setup even
+   after per-group rerolls. Encoding: "n=0,1,0,2,1,0,0,0,0" — position 0..6 are
+   the CATEGORY order, 7=afav, 8=fav. All-zero (default) is omitted. */
+const NONCE_ORDER = [...Object.keys(countsForPlayers(4)), "afav", "fav"];
+
+function encodeNonces(nonces) {
+  const parts = NONCE_ORDER.map((c) => nonces[c] || 0);
+  return parts.some((n) => n !== 0) ? parts.join(",") : "";
+}
+
+function decodeNonces(raw) {
+  const nonces = {};
+  if (!raw) return nonces;
+  raw.split(",").forEach((v, i) => {
+    const key = NONCE_ORDER[i];
+    if (key) nonces[key] = Number(v) || 0;
+  });
+  return nonces;
+}
+
+function syncUrl(seed, players, nonces) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("seed", seed);
+  url.searchParams.set("players", String(players));
+  const enc = encodeNonces(nonces || {});
+  if (enc) url.searchParams.set("n", enc);
+  else url.searchParams.delete("n");
+  window.history.replaceState(null, "", url);
+}
+
+async function generate(state) {
+  const { seed, players, nonces } = state;
+  randomizeButton.disabled = true;
+  statusEl.textContent = "Randomizing…";
+  statusEl.classList.remove("status-error");
+
   try {
-    statusEl.textContent = "Randomizing...";
-    const response = await fetch("asset_manifest.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error("Cannot load asset manifest.");
-    }
+    const manifest = await getManifest();
+    const counts = countsForPlayers(players);
 
-    const manifest = await response.json();
-    await generateBoard(manifest);
+    const boardPoolCount = { afav: TOP_AFAV_COUNT, fav: BOTTOM_FAV_COUNT };
+    const pickCounts = { ...boardPoolCount, ...counts };
 
-    const playerCount = Number(playerCountEl.value || 2);
-    const counts = countsForPlayers(playerCount);
     const picked = {};
-
-    Object.entries(counts).forEach(([category, count]) => {
-      picked[category] = pickCards(manifest.categories[category] || [], count);
+    Object.entries(pickCounts).forEach(([category, count]) => {
+      const pool = manifest.categories[category] || [];
+      const rng = rngFor(seed, category, nonces[category] || 0);
+      picked[category] = pickCards(pool, count, rng);
     });
 
-    renderGroups(picked, counts);
+    const total = TOP_AFAV_COUNT + BOTTOM_FAV_COUNT;
+    let loaded = 0;
+    setProgress(0, total);
+    const { canvas, dataUrl } = await composeBoard(
+      manifest, picked.afav, picked.fav, () => setProgress((loaded += 1), total),
+    );
+    setProgress(0, 0);
+
+    boardImageEl.src = dataUrl;
+    boardImageEl.hidden = false;
+    zoomBoardButton.hidden = false;
+    downloadBoardButton.hidden = false;
+    boardImageEl._canvas = canvas;
+
+    renderGroups(
+      Object.fromEntries(Object.keys(counts).map((c) => [c, picked[c]])),
+      counts,
+      (category) => {
+        nonces[category] = (nonces[category] || 0) + 1;
+        generate(state);
+      },
+    );
+
+    lastState = state;
+    syncUrl(seed, players, nonces);
+    seedStampEl.textContent = `Seed ${seed} · ${players} player${players > 1 ? "s" : ""} — same seed reproduces this exact setup.`;
+    copyLinkButton.hidden = false;
     statusEl.textContent = "Setup generated.";
   } catch (error) {
-    statusEl.textContent = error.message;
+    statusEl.textContent = `Error: ${error.message} Try again.`;
+    statusEl.classList.add("status-error");
+    setProgress(0, 0);
+  } finally {
+    randomizeButton.disabled = false;
   }
 }
 
-randomizeButton.addEventListener("click", randomizeAll);
-window.addEventListener("DOMContentLoaded", randomizeAll);
+function startRandomize(explicitSeed, baseNonces) {
+  const players = Number(playerCountEl.value || 2);
+  localStorage.setItem("aoi.players", String(players));
+  const seed = (explicitSeed || seedInputEl.value.trim() || randomSeed()).trim();
+  seedInputEl.value = seed;
+
+  // Clicking Randomize again must change the result even with the same seed,
+  // so bump every nonce when the seed is unchanged; a fresh seed starts clean.
+  // baseNonces (from ?n= on load) seed the starting nonces for a shared link.
+  const same = lastState && lastState.seed === seed;
+  const bump = (c) => (same ? (lastState.nonces[c] || 0) + 1 : (baseNonces && baseNonces[c]) || 0);
+  const nonces = {};
+  [...Object.keys(countsForPlayers(players)), "afav", "fav"].forEach((c) => {
+    nonces[c] = bump(c);
+  });
+
+  return generate({ seed, players, nonces });
+}
+
+/* ------------------------------------------------------------------ */
+/* Wire-up                                                             */
+/* ------------------------------------------------------------------ */
+randomizeButton.addEventListener("click", () => startRandomize());
+
+playerCountEl.addEventListener("change", () => {
+  localStorage.setItem("aoi.players", playerCountEl.value);
+});
+
+copyLinkButton.addEventListener("click", async () => {
+  syncUrl(seedInputEl.value, playerCountEl.value, lastState && lastState.nonces);
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    copyLinkButton.textContent = "Copied!";
+  } catch {
+    copyLinkButton.textContent = window.location.href;
+  }
+  setTimeout(() => { copyLinkButton.textContent = "Copy share link"; }, 1500);
+});
+
+zoomBoardButton.addEventListener("click", () => {
+  if (!boardImageEl.hidden) openLightbox(boardImageEl.src);
+});
+
+boardImageEl.addEventListener("click", () => {
+  if (!boardImageEl.hidden) openLightbox(boardImageEl.src);
+});
+
+downloadBoardButton.addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.download = `aoi-setup-${seedInputEl.value || "random"}.jpg`;
+  link.href = boardImageEl.src;
+  link.click();
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey &&
+      !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName) &&
+      !randomizeButton.disabled) {
+    startRandomize();
+  }
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  const params = new URL(window.location.href).searchParams;
+  const storedPlayers = localStorage.getItem("aoi.players");
+  const urlPlayers = params.get("players");
+  const players = urlPlayers || storedPlayers || "2";
+  if ([...playerCountEl.options].some((o) => o.value === players)) {
+    playerCountEl.value = players;
+  }
+  startRandomize(params.get("seed") || undefined, decodeNonces(params.get("n")));
+});

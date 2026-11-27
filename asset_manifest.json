@@ -1,123 +1,543 @@
 {
-  "base_board": "image/randomizer_fav_afav/downloaded_image.jpg",
+  "base_board": "image_web/board.jpg",
+  "base_board_natural": {
+    "width": 3282,
+    "height": 4082
+  },
   "categories": {
     "afav": [
-      "image\\afav\\downloaded_image.png",
-      "image\\afav\\downloaded_image_1.png",
-      "image\\afav\\downloaded_image_10.png",
-      "image\\afav\\downloaded_image_11.png",
-      "image\\afav\\downloaded_image_12.png",
-      "image\\afav\\downloaded_image_13.png",
-      "image\\afav\\downloaded_image_14.png",
-      "image\\afav\\downloaded_image_15.png",
-      "image\\afav\\downloaded_image_16.png",
-      "image\\afav\\downloaded_image_17.png",
-      "image\\afav\\downloaded_image_2.png",
-      "image\\afav\\downloaded_image_3.png",
-      "image\\afav\\downloaded_image_4.png",
-      "image\\afav\\downloaded_image_5.png",
-      "image\\afav\\downloaded_image_6.png",
-      "image\\afav\\downloaded_image_7.png",
-      "image\\afav\\downloaded_image_8.png",
-      "image\\afav\\downloaded_image_9.png",
-      "image\\afav\\screencrop.png",
-      "image\\afav\\screencrop_1.png",
-      "image\\afav\\screencrop_2.png"
+      {
+        "id": "afav/downloaded_image",
+        "card": "image_web/cards/afav/downloaded_image.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_1",
+        "card": "image_web/cards/afav/downloaded_image_1.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_1.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_10",
+        "card": "image_web/cards/afav/downloaded_image_10.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_10.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_11",
+        "card": "image_web/cards/afav/downloaded_image_11.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_11.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_12",
+        "card": "image_web/cards/afav/downloaded_image_12.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_12.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_13",
+        "card": "image_web/cards/afav/downloaded_image_13.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_13.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_14",
+        "card": "image_web/cards/afav/downloaded_image_14.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_14.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_15",
+        "card": "image_web/cards/afav/downloaded_image_15.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_15.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_16",
+        "card": "image_web/cards/afav/downloaded_image_16.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_16.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_17",
+        "card": "image_web/cards/afav/downloaded_image_17.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_17.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_2",
+        "card": "image_web/cards/afav/downloaded_image_2.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_2.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_3",
+        "card": "image_web/cards/afav/downloaded_image_3.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_3.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_4",
+        "card": "image_web/cards/afav/downloaded_image_4.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_4.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_5",
+        "card": "image_web/cards/afav/downloaded_image_5.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_5.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_6",
+        "card": "image_web/cards/afav/downloaded_image_6.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_6.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_7",
+        "card": "image_web/cards/afav/downloaded_image_7.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_7.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_8",
+        "card": "image_web/cards/afav/downloaded_image_8.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_8.jpg"
+      },
+      {
+        "id": "afav/downloaded_image_9",
+        "card": "image_web/cards/afav/downloaded_image_9.jpg",
+        "thumb": "image_web/thumbs/afav/downloaded_image_9.jpg"
+      },
+      {
+        "id": "afav/screencrop",
+        "card": "image_web/cards/afav/screencrop.jpg",
+        "thumb": "image_web/thumbs/afav/screencrop.jpg"
+      },
+      {
+        "id": "afav/screencrop_1",
+        "card": "image_web/cards/afav/screencrop_1.jpg",
+        "thumb": "image_web/thumbs/afav/screencrop_1.jpg"
+      },
+      {
+        "id": "afav/screencrop_2",
+        "card": "image_web/cards/afav/screencrop_2.jpg",
+        "thumb": "image_web/thumbs/afav/screencrop_2.jpg"
+      }
     ],
     "fav": [
-      "image\\fav\\downloaded_image.png",
-      "image\\fav\\downloaded_image_1.png",
-      "image\\fav\\downloaded_image_10.png",
-      "image\\fav\\downloaded_image_11.png",
-      "image\\fav\\downloaded_image_2.png",
-      "image\\fav\\downloaded_image_3.png",
-      "image\\fav\\downloaded_image_4.png",
-      "image\\fav\\downloaded_image_5.png",
-      "image\\fav\\downloaded_image_6.png",
-      "image\\fav\\downloaded_image_7.png",
-      "image\\fav\\downloaded_image_8.png",
-      "image\\fav\\downloaded_image_9.png",
-      "image\\fav\\screencrop.png",
-      "image\\fav\\screencrop_1.png",
-      "image\\fav\\screencrop_2.png",
-      "image\\fav\\screencrop_3.png",
-      "image\\fav\\screencrop_4.png"
+      {
+        "id": "fav/downloaded_image",
+        "card": "image_web/cards/fav/downloaded_image.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_1",
+        "card": "image_web/cards/fav/downloaded_image_1.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_1.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_10",
+        "card": "image_web/cards/fav/downloaded_image_10.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_10.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_11",
+        "card": "image_web/cards/fav/downloaded_image_11.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_11.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_2",
+        "card": "image_web/cards/fav/downloaded_image_2.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_2.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_3",
+        "card": "image_web/cards/fav/downloaded_image_3.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_3.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_4",
+        "card": "image_web/cards/fav/downloaded_image_4.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_4.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_5",
+        "card": "image_web/cards/fav/downloaded_image_5.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_5.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_6",
+        "card": "image_web/cards/fav/downloaded_image_6.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_6.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_7",
+        "card": "image_web/cards/fav/downloaded_image_7.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_7.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_8",
+        "card": "image_web/cards/fav/downloaded_image_8.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_8.jpg"
+      },
+      {
+        "id": "fav/downloaded_image_9",
+        "card": "image_web/cards/fav/downloaded_image_9.jpg",
+        "thumb": "image_web/thumbs/fav/downloaded_image_9.jpg"
+      },
+      {
+        "id": "fav/screencrop",
+        "card": "image_web/cards/fav/screencrop.jpg",
+        "thumb": "image_web/thumbs/fav/screencrop.jpg"
+      },
+      {
+        "id": "fav/screencrop_1",
+        "card": "image_web/cards/fav/screencrop_1.jpg",
+        "thumb": "image_web/thumbs/fav/screencrop_1.jpg"
+      },
+      {
+        "id": "fav/screencrop_2",
+        "card": "image_web/cards/fav/screencrop_2.jpg",
+        "thumb": "image_web/thumbs/fav/screencrop_2.jpg"
+      },
+      {
+        "id": "fav/screencrop_3",
+        "card": "image_web/cards/fav/screencrop_3.jpg",
+        "thumb": "image_web/thumbs/fav/screencrop_3.jpg"
+      },
+      {
+        "id": "fav/screencrop_4",
+        "card": "image_web/cards/fav/screencrop_4.jpg",
+        "thumb": "image_web/thumbs/fav/screencrop_4.jpg"
+      }
     ],
     "bookAction": [
-      "image\\bookAction\\downloaded_image.png",
-      "image\\bookAction\\downloaded_image_1.png",
-      "image\\bookAction\\downloaded_image_2.png",
-      "image\\bookAction\\downloaded_image_3.png",
-      "image\\bookAction\\downloaded_image_4.png",
-      "image\\bookAction\\downloaded_image_5.png",
-      "image\\bookAction\\screencrop.png",
-      "image\\bookAction\\screencrop_1.png",
-      "image\\bookAction\\screencrop_2.png"
+      {
+        "id": "bookAction/downloaded_image",
+        "card": "image_web/cards/bookAction/downloaded_image.jpg",
+        "thumb": "image_web/thumbs/bookAction/downloaded_image.jpg"
+      },
+      {
+        "id": "bookAction/downloaded_image_1",
+        "card": "image_web/cards/bookAction/downloaded_image_1.jpg",
+        "thumb": "image_web/thumbs/bookAction/downloaded_image_1.jpg"
+      },
+      {
+        "id": "bookAction/downloaded_image_2",
+        "card": "image_web/cards/bookAction/downloaded_image_2.jpg",
+        "thumb": "image_web/thumbs/bookAction/downloaded_image_2.jpg"
+      },
+      {
+        "id": "bookAction/downloaded_image_3",
+        "card": "image_web/cards/bookAction/downloaded_image_3.jpg",
+        "thumb": "image_web/thumbs/bookAction/downloaded_image_3.jpg"
+      },
+      {
+        "id": "bookAction/downloaded_image_4",
+        "card": "image_web/cards/bookAction/downloaded_image_4.jpg",
+        "thumb": "image_web/thumbs/bookAction/downloaded_image_4.jpg"
+      },
+      {
+        "id": "bookAction/downloaded_image_5",
+        "card": "image_web/cards/bookAction/downloaded_image_5.jpg",
+        "thumb": "image_web/thumbs/bookAction/downloaded_image_5.jpg"
+      },
+      {
+        "id": "bookAction/screencrop",
+        "card": "image_web/cards/bookAction/screencrop.jpg",
+        "thumb": "image_web/thumbs/bookAction/screencrop.jpg"
+      },
+      {
+        "id": "bookAction/screencrop_1",
+        "card": "image_web/cards/bookAction/screencrop_1.jpg",
+        "thumb": "image_web/thumbs/bookAction/screencrop_1.jpg"
+      },
+      {
+        "id": "bookAction/screencrop_2",
+        "card": "image_web/cards/bookAction/screencrop_2.jpg",
+        "thumb": "image_web/thumbs/bookAction/screencrop_2.jpg"
+      }
     ],
     "fraction": [
-      "image\\fraction\\downloaded_image.png",
-      "image\\fraction\\downloaded_image_1.png",
-      "image\\fraction\\downloaded_image_10.png",
-      "image\\fraction\\downloaded_image_11.png",
-      "image\\fraction\\downloaded_image_2.png",
-      "image\\fraction\\downloaded_image_3.png",
-      "image\\fraction\\downloaded_image_4.png",
-      "image\\fraction\\downloaded_image_5.png",
-      "image\\fraction\\downloaded_image_6.png",
-      "image\\fraction\\downloaded_image_7.png",
-      "image\\fraction\\downloaded_image_8.png",
-      "image\\fraction\\downloaded_image_9.png",
-      "image\\fraction\\screencrop.png",
-      "image\\fraction\\screencrop_1.png",
-      "image\\fraction\\screencrop_2.png",
-      "image\\fraction\\screencrop_3.png",
-      "image\\fraction\\screencrop_4.png",
-      "image\\fraction\\screencrop_5.png"
+      {
+        "id": "fraction/downloaded_image",
+        "card": "image_web/cards/fraction/downloaded_image.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_1",
+        "card": "image_web/cards/fraction/downloaded_image_1.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_1.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_10",
+        "card": "image_web/cards/fraction/downloaded_image_10.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_10.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_11",
+        "card": "image_web/cards/fraction/downloaded_image_11.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_11.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_2",
+        "card": "image_web/cards/fraction/downloaded_image_2.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_2.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_3",
+        "card": "image_web/cards/fraction/downloaded_image_3.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_3.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_4",
+        "card": "image_web/cards/fraction/downloaded_image_4.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_4.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_5",
+        "card": "image_web/cards/fraction/downloaded_image_5.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_5.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_6",
+        "card": "image_web/cards/fraction/downloaded_image_6.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_6.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_7",
+        "card": "image_web/cards/fraction/downloaded_image_7.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_7.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_8",
+        "card": "image_web/cards/fraction/downloaded_image_8.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_8.jpg"
+      },
+      {
+        "id": "fraction/downloaded_image_9",
+        "card": "image_web/cards/fraction/downloaded_image_9.jpg",
+        "thumb": "image_web/thumbs/fraction/downloaded_image_9.jpg"
+      },
+      {
+        "id": "fraction/screencrop",
+        "card": "image_web/cards/fraction/screencrop.jpg",
+        "thumb": "image_web/thumbs/fraction/screencrop.jpg"
+      },
+      {
+        "id": "fraction/screencrop_1",
+        "card": "image_web/cards/fraction/screencrop_1.jpg",
+        "thumb": "image_web/thumbs/fraction/screencrop_1.jpg"
+      },
+      {
+        "id": "fraction/screencrop_2",
+        "card": "image_web/cards/fraction/screencrop_2.jpg",
+        "thumb": "image_web/thumbs/fraction/screencrop_2.jpg"
+      },
+      {
+        "id": "fraction/screencrop_3",
+        "card": "image_web/cards/fraction/screencrop_3.jpg",
+        "thumb": "image_web/thumbs/fraction/screencrop_3.jpg"
+      },
+      {
+        "id": "fraction/screencrop_4",
+        "card": "image_web/cards/fraction/screencrop_4.jpg",
+        "thumb": "image_web/thumbs/fraction/screencrop_4.jpg"
+      },
+      {
+        "id": "fraction/screencrop_5",
+        "card": "image_web/cards/fraction/screencrop_5.jpg",
+        "thumb": "image_web/thumbs/fraction/screencrop_5.jpg"
+      }
     ],
     "SH": [
-      "image\\SH\\downloaded_image.png",
-      "image\\SH\\downloaded_image_1.png",
-      "image\\SH\\downloaded_image_10.png",
-      "image\\SH\\downloaded_image_11.png",
-      "image\\SH\\downloaded_image_12.png",
-      "image\\SH\\downloaded_image_13.png",
-      "image\\SH\\downloaded_image_14.png",
-      "image\\SH\\downloaded_image_15.png",
-      "image\\SH\\downloaded_image_2.png",
-      "image\\SH\\downloaded_image_3.png",
-      "image\\SH\\downloaded_image_4.png",
-      "image\\SH\\downloaded_image_5.png",
-      "image\\SH\\downloaded_image_6.png",
-      "image\\SH\\downloaded_image_7.png",
-      "image\\SH\\downloaded_image_8.png",
-      "image\\SH\\downloaded_image_9.png",
-      "image\\SH\\screencrop.png",
-      "image\\SH\\screencrop_1.png",
-      "image\\SH\\screencrop_2.png"
+      {
+        "id": "SH/downloaded_image",
+        "card": "image_web/cards/SH/downloaded_image.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_1",
+        "card": "image_web/cards/SH/downloaded_image_1.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_1.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_10",
+        "card": "image_web/cards/SH/downloaded_image_10.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_10.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_11",
+        "card": "image_web/cards/SH/downloaded_image_11.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_11.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_12",
+        "card": "image_web/cards/SH/downloaded_image_12.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_12.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_13",
+        "card": "image_web/cards/SH/downloaded_image_13.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_13.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_14",
+        "card": "image_web/cards/SH/downloaded_image_14.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_14.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_15",
+        "card": "image_web/cards/SH/downloaded_image_15.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_15.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_2",
+        "card": "image_web/cards/SH/downloaded_image_2.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_2.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_3",
+        "card": "image_web/cards/SH/downloaded_image_3.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_3.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_4",
+        "card": "image_web/cards/SH/downloaded_image_4.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_4.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_5",
+        "card": "image_web/cards/SH/downloaded_image_5.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_5.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_6",
+        "card": "image_web/cards/SH/downloaded_image_6.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_6.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_7",
+        "card": "image_web/cards/SH/downloaded_image_7.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_7.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_8",
+        "card": "image_web/cards/SH/downloaded_image_8.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_8.jpg"
+      },
+      {
+        "id": "SH/downloaded_image_9",
+        "card": "image_web/cards/SH/downloaded_image_9.jpg",
+        "thumb": "image_web/thumbs/SH/downloaded_image_9.jpg"
+      },
+      {
+        "id": "SH/screencrop",
+        "card": "image_web/cards/SH/screencrop.jpg",
+        "thumb": "image_web/thumbs/SH/screencrop.jpg"
+      },
+      {
+        "id": "SH/screencrop_1",
+        "card": "image_web/cards/SH/screencrop_1.jpg",
+        "thumb": "image_web/thumbs/SH/screencrop_1.jpg"
+      },
+      {
+        "id": "SH/screencrop_2",
+        "card": "image_web/cards/SH/screencrop_2.jpg",
+        "thumb": "image_web/thumbs/SH/screencrop_2.jpg"
+      }
     ],
     "spawn": [
-      "image\\spawn\\downloaded_image.png",
-      "image\\spawn\\downloaded_image_1.png",
-      "image\\spawn\\downloaded_image_2.png",
-      "image\\spawn\\downloaded_image_3.png",
-      "image\\spawn\\downloaded_image_4.png",
-      "image\\spawn\\downloaded_image_5.png",
-      "image\\spawn\\downloaded_image_6.png"
+      {
+        "id": "spawn/downloaded_image",
+        "card": "image_web/cards/spawn/downloaded_image.jpg",
+        "thumb": "image_web/thumbs/spawn/downloaded_image.jpg"
+      },
+      {
+        "id": "spawn/downloaded_image_1",
+        "card": "image_web/cards/spawn/downloaded_image_1.jpg",
+        "thumb": "image_web/thumbs/spawn/downloaded_image_1.jpg"
+      },
+      {
+        "id": "spawn/downloaded_image_2",
+        "card": "image_web/cards/spawn/downloaded_image_2.jpg",
+        "thumb": "image_web/thumbs/spawn/downloaded_image_2.jpg"
+      },
+      {
+        "id": "spawn/downloaded_image_3",
+        "card": "image_web/cards/spawn/downloaded_image_3.jpg",
+        "thumb": "image_web/thumbs/spawn/downloaded_image_3.jpg"
+      },
+      {
+        "id": "spawn/downloaded_image_4",
+        "card": "image_web/cards/spawn/downloaded_image_4.jpg",
+        "thumb": "image_web/thumbs/spawn/downloaded_image_4.jpg"
+      },
+      {
+        "id": "spawn/downloaded_image_5",
+        "card": "image_web/cards/spawn/downloaded_image_5.jpg",
+        "thumb": "image_web/thumbs/spawn/downloaded_image_5.jpg"
+      },
+      {
+        "id": "spawn/downloaded_image_6",
+        "card": "image_web/cards/spawn/downloaded_image_6.jpg",
+        "thumb": "image_web/thumbs/spawn/downloaded_image_6.jpg"
+      }
     ],
     "bon": [
-      "image\\bon\\downloaded_image.png",
-      "image\\bon\\downloaded_image_1.png",
-      "image\\bon\\downloaded_image_2.png",
-      "image\\bon\\downloaded_image_3.png",
-      "image\\bon\\downloaded_image_4.png",
-      "image\\bon\\downloaded_image_5.png",
-      "image\\bon\\downloaded_image_6.png",
-      "image\\bon\\downloaded_image_7.png",
-      "image\\bon\\downloaded_image_8.png",
-      "image\\bon\\downloaded_image_9.png",
-      "image\\bon\\screencrop.png",
-      "image\\bon\\screencrop_1.png",
-      "image\\bon\\screencrop_2.png"
+      {
+        "id": "bon/downloaded_image",
+        "card": "image_web/cards/bon/downloaded_image.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_1",
+        "card": "image_web/cards/bon/downloaded_image_1.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_1.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_2",
+        "card": "image_web/cards/bon/downloaded_image_2.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_2.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_3",
+        "card": "image_web/cards/bon/downloaded_image_3.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_3.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_4",
+        "card": "image_web/cards/bon/downloaded_image_4.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_4.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_5",
+        "card": "image_web/cards/bon/downloaded_image_5.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_5.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_6",
+        "card": "image_web/cards/bon/downloaded_image_6.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_6.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_7",
+        "card": "image_web/cards/bon/downloaded_image_7.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_7.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_8",
+        "card": "image_web/cards/bon/downloaded_image_8.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_8.jpg"
+      },
+      {
+        "id": "bon/downloaded_image_9",
+        "card": "image_web/cards/bon/downloaded_image_9.jpg",
+        "thumb": "image_web/thumbs/bon/downloaded_image_9.jpg"
+      },
+      {
+        "id": "bon/screencrop",
+        "card": "image_web/cards/bon/screencrop.jpg",
+        "thumb": "image_web/thumbs/bon/screencrop.jpg"
+      },
+      {
+        "id": "bon/screencrop_1",
+        "card": "image_web/cards/bon/screencrop_1.jpg",
+        "thumb": "image_web/thumbs/bon/screencrop_1.jpg"
+      },
+      {
+        "id": "bon/screencrop_2",
+        "card": "image_web/cards/bon/screencrop_2.jpg",
+        "thumb": "image_web/thumbs/bon/screencrop_2.jpg"
+      }
     ]
   }
 }
