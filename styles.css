@@ -175,6 +175,17 @@ body {
 .card-head h2 { margin: 0; }
 .card-actions { display: flex; gap: 0.5rem; }
 .card-sub { margin: 0.25rem 0 0.9rem; color: #503f28; font-size: 0.95rem; }
+.board-side-hint {
+  margin: 0 0 0.9rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line, #d9c9a3);
+  border-left: 4px solid #a8742f;
+  border-radius: 8px;
+  background: #fff8ea;
+  color: #3d2f1c;
+  font-size: 0.9rem;
+}
+.board-side-hint a { color: #8a5a1f; }
 
 .board-image {
   display: block;
