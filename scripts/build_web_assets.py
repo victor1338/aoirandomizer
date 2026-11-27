@@ -32,7 +32,8 @@ QUALITY = 82
 
 def convert_one(args):
     src, dst, max_w, force = args
-    if os.path.exists(dst) and not force:
+    # skip only if the destination is newer than the source (edited sources rebuild)
+    if not force and os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
         return dst, "cached"
     with Image.open(src) as im:
         if im.mode not in ("RGB", "L"):

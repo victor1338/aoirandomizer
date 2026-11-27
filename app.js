@@ -183,7 +183,7 @@ function drawImageFit(ctx, image, slot) {
 }
 
 async function composeBoard(manifest, afavEntries, favEntries, onLoaded) {
-  const board = await loadImage(manifest.base_board);
+  const board = await loadImage(manifest.base_board, onLoaded);
   const natural = manifest.base_board_natural || { width: board.width, height: board.height };
   const sx = board.width / natural.width;
   const sy = board.height / natural.height;
@@ -371,10 +371,10 @@ async function generate(state) {
       picked[category] = pickCards(pool, count, rng);
     });
 
-    const total = TOP_AFAV_COUNT + BOTTOM_FAV_COUNT;
+    const total = TOP_AFAV_COUNT + BOTTOM_FAV_COUNT + 1; // + base board
     let loaded = 0;
     setProgress(0, total);
-    const { canvas, dataUrl } = await composeBoard(
+    const { dataUrl } = await composeBoard(
       manifest, picked.afav, picked.fav, () => setProgress((loaded += 1), total),
     );
     setProgress(0, 0);
@@ -383,12 +383,12 @@ async function generate(state) {
     boardImageEl.hidden = false;
     zoomBoardButton.hidden = false;
     downloadBoardButton.hidden = false;
-    boardImageEl._canvas = canvas;
 
     renderGroups(
       Object.fromEntries(Object.keys(counts).map((c) => [c, picked[c]])),
       counts,
       (category) => {
+        if (randomizeButton.disabled) return; // ignore rerolls mid-generation
         nonces[category] = (nonces[category] || 0) + 1;
         generate(state);
       },
@@ -463,9 +463,10 @@ downloadBoardButton.addEventListener("click", () => {
 });
 
 window.addEventListener("keydown", (e) => {
-  if (e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey &&
+  if ((e.key === "r" || e.key === "R") && !e.metaKey && !e.ctrlKey &&
+      document.activeElement &&
       !["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName) &&
-      !randomizeButton.disabled) {
+      !randomizeButton.disabled && lightboxEl.hidden) {
     startRandomize();
   }
 });
